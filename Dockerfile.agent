@@ -1,0 +1,3 @@
+FROM jenkins/ssh-agent:jdk21
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends python3 pylint && rm -rf /var/lib/apt/lists/*

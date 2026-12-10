@@ -1,0 +1,51 @@
+jenkins:
+  systemMessage: "Lab 5: Jenkins configured via JCasC (Isolated Controller + Matrix Auth)"
+  numExecutors: 0
+  mode: EXCLUSIVE
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          password: "AdminPassword123!"
+        - id: "viewer"
+          password: "ViewerPassword123!"
+  authorizationStrategy:
+    globalMatrix:
+      entries:
+        - user:
+            name: "admin"
+            permissions:
+              - "Overall/Administer"
+        - user:
+            name: "viewer"
+            permissions:
+              - "Overall/Read"
+              - "Job/Read"
+              - "View/Read"
+  nodes:
+    - permanent:
+        name: "python-agent"
+        remoteFS: "/home/jenkins/agent"
+        numExecutors: 2
+        mode: NORMAL
+        labelString: "python-agent"
+        launcher:
+          ssh:
+            host: "jenkins-agent"
+            port: 22
+            credentialsId: "agent-ssh-key"
+            sshHostKeyVerificationStrategy: "nonVerifyingKeyVerificationStrategy"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - basicSSHUserPrivateKey:
+              scope: GLOBAL
+              id: "agent-ssh-key"
+              username: "jenkins"
+              description: "SSH key for isolated build agent"
+              privateKeySource:
+                directEntry:
+                  privateKey: "${readFile:/var/jenkins_home/agent_ssh_key}"

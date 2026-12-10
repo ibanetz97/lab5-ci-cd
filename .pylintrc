@@ -1,0 +1,9 @@
+[MASTER]
+fail-under=6.0
+
+[FORMAT]
+max-line-length=100
+
+[REPORTS]
+output-format=text
+score=yes
